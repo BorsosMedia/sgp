@@ -4,9 +4,12 @@
 
 .spg-header {
   --spg-header-blur: 18px;
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(var(--spg-header-blur)) saturate(1.35);
+  background: rgba(255, 255, 255, 0.74);
   -webkit-backdrop-filter: blur(var(--spg-header-blur)) saturate(1.35);
+  backdrop-filter: blur(var(--spg-header-blur)) saturate(1.35);
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  isolation: isolate;
   padding-block: 18px 22px;
   box-sizing: border-box;
   position: sticky;

@@ -777,7 +777,7 @@
 .spg-home-work__split {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(280px, 4fr);
+  grid-template-columns: minmax(0, 5fr) minmax(320px, 6fr);
   gap: clamp(24px, 4vw, 48px);
   /* Stretch map column to full row height so sticky has room to pin while cards scroll */
   align-items: stretch;
@@ -849,26 +849,12 @@
   position: sticky;
   top: clamp(72px, 12vh, 120px);
   align-self: flex-start;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+  width: 100%;
 }
 
 .spg-home-work__map-frame {
   width: 100%;
-  max-width: 448px;
-}
-
-.spg-home-work__map-caption {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: rgba(255, 255, 255, 0.85);
-  transition: opacity 0.2s ease;
+  max-width: min(640px, 100%);
 }
 
 /* ——— Services — Home 2 three columns + rules — */

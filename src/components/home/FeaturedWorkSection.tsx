@@ -14,7 +14,6 @@ const PROJECTS = [
     year: '2025',
     image: homeAssets.portfolio1,
     alt: 'Renovated condominium interior with refined finishes.',
-    locationLabel: 'Toronto, Ontario',
   },
   {
     headline: 'Commercial Revitalization',
@@ -22,7 +21,6 @@ const PROJECTS = [
     year: '2025',
     image: homeAssets.portfolio2,
     alt: 'Mixed-use commercial building revitalization.',
-    locationLabel: 'Ottawa, Ontario',
   },
   {
     headline: 'Residential Development',
@@ -30,7 +28,6 @@ const PROJECTS = [
     year: '2025',
     image: homeAssets.portfolio3,
     alt: 'Residential development and community housing project.',
-    locationLabel: 'Hamilton, Ontario',
   },
 ] as const
 
@@ -59,7 +56,6 @@ function getActiveProjectIndex(cards: HTMLElement[]): number {
 export function FeaturedWorkSection() {
   const sectionRef = useRef<HTMLElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
-  const activeLocation = PROJECTS[activeIndex]?.locationLabel ?? PROJECTS[0].locationLabel
 
   useEffect(() => {
     const root = sectionRef.current
@@ -131,7 +127,7 @@ export function FeaturedWorkSection() {
               </article>
             ))}
           </div>
-          <aside className="spg-home-work__map-aside" aria-label="Project region in Ontario">
+          <aside className="spg-home-work__map-aside" aria-label="Project regions in Ontario">
             <div className="spg-home-work__map-sticky">
               <div className="spg-home-work__map-frame">
                 <Suspense
@@ -142,10 +138,10 @@ export function FeaturedWorkSection() {
                   <OntarioWorkMap activeIndex={activeIndex} />
                 </Suspense>
               </div>
-              <p className="spg-home-work__map-caption" aria-live="polite">
-                {activeLocation}
-              </p>
             </div>
+            <p className="visually-hidden">
+              Map © OpenStreetMap contributors. Tiles © CARTO.
+            </p>
           </aside>
         </div>
       </div>

@@ -13,10 +13,32 @@ type OntarioWorkMapProps = {
 
 const FC = regionsData as FeatureCollection
 
-/** Southern Ontario + lakes — OSM tiles give recognizable geography at this framing */
-const VIEW_BOUNDS: maplibregl.LngLatBoundsLike = [
-  [-96.35, 41.55],
-  [-73.65, 47.1],
+/** Point markers so active regions stay visible at country-wide zoom (polygons are ~pixel-sized). */
+const REGION_MARKERS: FeatureCollection = {
+  type: 'FeatureCollection',
+  features: [
+    {
+      type: 'Feature',
+      properties: { regionIndex: 0 },
+      geometry: { type: 'Point', coordinates: [-79.39, 43.72] },
+    },
+    {
+      type: 'Feature',
+      properties: { regionIndex: 1 },
+      geometry: { type: 'Point', coordinates: [-75.76, 45.38] },
+    },
+    {
+      type: 'Feature',
+      properties: { regionIndex: 2 },
+      geometry: { type: 'Point', coordinates: [-79.88, 43.22] },
+    },
+  ],
+}
+
+/** Continental Canada — southwest / northeast corners for framing the whole country */
+const CANADA_BOUNDS: maplibregl.LngLatBoundsLike = [
+  [-141.3, 41.65],
+  [-52.35, 83.35],
 ]
 
 const CARTO_DARK_TILES = [
@@ -30,7 +52,7 @@ function fillOpacityExpr(activeIndex: number): DataDrivenPropertyValueSpecificat
   const e: ExpressionSpecification = [
     'case',
     ['==', ['to-number', ['get', 'regionIndex']], activeIndex],
-    0.52,
+    0.62,
     0,
   ]
   return e as DataDrivenPropertyValueSpecification<number>
@@ -68,12 +90,14 @@ export function OntarioWorkMap({ activeIndex }: OntarioWorkMapProps) {
             type: 'raster',
             tiles: CARTO_DARK_TILES,
             tileSize: 256,
-            attribution:
-              '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
           },
           regions: {
             type: 'geojson',
             data: FC,
+          },
+          'region-markers': {
+            type: 'geojson',
+            data: REGION_MARKERS,
           },
         },
         layers: [
@@ -99,21 +123,55 @@ export function OntarioWorkMap({ activeIndex }: OntarioWorkMapProps) {
             source: 'regions',
             paint: {
               'line-color': '#e8ecff',
-              'line-width': 2,
+              'line-width': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                2,
+                8,
+                4,
+                5,
+                6,
+                3,
+              ],
               'line-opacity': lineOpacityExpr(activeRef.current),
+            },
+          },
+          {
+            id: 'region-markers',
+            type: 'circle',
+            source: 'region-markers',
+            paint: {
+              'circle-radius': [
+                'interpolate',
+                ['linear'],
+                ['zoom'],
+                2,
+                16,
+                4,
+                12,
+                6,
+                8,
+              ],
+              'circle-color': '#0022ff',
+              'circle-opacity': fillOpacityExpr(activeRef.current),
+              'circle-stroke-width': 2,
+              'circle-stroke-color': '#e8ecff',
+              'circle-stroke-opacity': lineOpacityExpr(activeRef.current),
             },
           },
         ],
       },
-      bounds: VIEW_BOUNDS,
+      bounds: CANADA_BOUNDS,
       fitBoundsOptions: {
-        padding: 28,
-        maxZoom: 6.65,
-        minZoom: 5.25,
+        padding: 24,
+        maxZoom: 4.25,
+        minZoom: 1.75,
         duration: 0,
       },
+      maxBounds: CANADA_BOUNDS,
       interactive: false,
-      attributionControl: { compact: true },
+      attributionControl: false,
       dragRotate: false,
       pitchWithRotate: false,
       renderWorldCopies: false,
@@ -121,9 +179,16 @@ export function OntarioWorkMap({ activeIndex }: OntarioWorkMapProps) {
 
     mapRef.current = map
 
+    const applyRegionPaint = () => {
+      const i = activeRef.current
+      map.setPaintProperty('regions-fill', 'fill-opacity', fillOpacityExpr(i))
+      map.setPaintProperty('regions-outline', 'line-opacity', lineOpacityExpr(i))
+      map.setPaintProperty('region-markers', 'circle-opacity', fillOpacityExpr(i))
+      map.setPaintProperty('region-markers', 'circle-stroke-opacity', lineOpacityExpr(i))
+    }
+
     const onLoad = () => {
-      map.setPaintProperty('regions-fill', 'fill-opacity', fillOpacityExpr(activeRef.current))
-      map.setPaintProperty('regions-outline', 'line-opacity', lineOpacityExpr(activeRef.current))
+      applyRegionPaint()
     }
 
     map.on('load', onLoad)
@@ -143,9 +208,18 @@ export function OntarioWorkMap({ activeIndex }: OntarioWorkMapProps) {
 
   useEffect(() => {
     const map = mapRef.current
-    if (!map?.isStyleLoaded()) return
-    map.setPaintProperty('regions-fill', 'fill-opacity', fillOpacityExpr(activeIndex))
-    map.setPaintProperty('regions-outline', 'line-opacity', lineOpacityExpr(activeIndex))
+    if (!map) return
+    const apply = () => {
+      map.setPaintProperty('regions-fill', 'fill-opacity', fillOpacityExpr(activeIndex))
+      map.setPaintProperty('regions-outline', 'line-opacity', lineOpacityExpr(activeIndex))
+      map.setPaintProperty('region-markers', 'circle-opacity', fillOpacityExpr(activeIndex))
+      map.setPaintProperty('region-markers', 'circle-stroke-opacity', lineOpacityExpr(activeIndex))
+    }
+    if (map.isStyleLoaded()) {
+      apply()
+    } else {
+      map.once('load', apply)
+    }
   }, [activeIndex])
 
   return (

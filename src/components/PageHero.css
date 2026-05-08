@@ -1,0 +1,49 @@
+.spg-page-hero {
+  padding: clamp(40px, 6vw, 72px) 0 clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid #cdcdcd;
+  background: #fff;
+}
+
+.spg-page-hero__layout {
+  align-items: start;
+}
+
+.spg-page-hero__copy {
+  grid-column: 1 / -1;
+  max-width: min(920px, 100%);
+}
+
+.spg-page-hero__title {
+  margin: 0 0 16px;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4.5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+
+.spg-page-hero__subtitle {
+  font-size: clamp(17px, 2vw, 20px);
+  line-height: 1.5;
+  color: #606060;
+}
+
+.spg-page-hero__subtitle p {
+  margin: 0;
+}
+
+.spg-page-hero__body {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #444;
+}
+
+.spg-page-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  align-items: center;
+}

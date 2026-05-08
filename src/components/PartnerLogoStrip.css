@@ -1,0 +1,34 @@
+/* Home 2 — single static row, grayscale marks */
+.spg-logo-strip {
+  background: #fff;
+  padding-block: 24px 16px;
+  box-sizing: border-box;
+}
+
+.spg-logo-strip__layout {
+  grid-column: 1 / -1;
+}
+
+.spg-logo-strip__row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.spg-logo-strip__row .spg-partner-svg {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.spg-logo-strip__row .spg-partner-svg:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  .spg-logo-strip__row {
+    justify-content: center;
+  }
+}

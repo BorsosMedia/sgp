@@ -1,0 +1,67 @@
+.spg-layout > .spg-prose {
+  grid-column: 1 / -1;
+}
+
+.spg-prose {
+  max-width: min(780px, 100%);
+  font-size: 17px;
+  line-height: 1.65;
+  color: #444;
+}
+
+.spg-prose p + p {
+  margin-top: 1rem;
+}
+
+.spg-prose--wide {
+  max-width: min(920px, 100%);
+}
+
+.spg-band-light {
+  padding-block: clamp(56px, 8vw, 96px);
+  background: #fafafa;
+}
+
+.spg-band-white {
+  padding-block: clamp(56px, 8vw, 96px);
+  background: #fff;
+}
+
+/* Contact — two-column intro + form */
+.spg-contact-split {
+  border-bottom: 1px solid #cdcdcd;
+}
+
+.spg-contact-split__grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(40px, 6vw, 56px);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .spg-contact-split__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(48px, 7vw, 88px);
+  }
+
+  .spg-contact-split__intro {
+    padding-top: clamp(4px, 1vw, 12px);
+  }
+}
+
+.spg-contact-split__form {
+  min-width: 0;
+}
+
+.spg-contact-split__form .spg-section-header {
+  grid-column: unset;
+  max-width: none;
+  margin-bottom: clamp(20px, 3vw, 28px);
+}
+
+.spg-contact-split .spg-contact-form {
+  grid-column: unset;
+  max-width: none;
+}

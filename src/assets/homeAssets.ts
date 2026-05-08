@@ -1,0 +1,22 @@
+/** Static exports from Figma Home 2 frame — served from /public/assets/home */
+export const homeAssets = {
+  heroBuilding: '/assets/home/hero-building.png',
+  headerLogo: '/assets/home/header-logo.png',
+  footerPhoto: '/assets/home/footer-hero.png',
+  teamPhoto: '/assets/home/team-photo.png',
+  portfolio1: '/assets/home/portfolio-1.png',
+  portfolio2: '/assets/home/portfolio-2.png',
+  portfolio3: '/assets/home/portfolio-3.png',
+  gridPattern: '/assets/home/grid-pattern.png',
+  faqCrane: '/assets/home/faq-crane.jpg',
+  testimonial1: '/assets/home/testimonial-1.jpg',
+  testimonial2: '/assets/home/testimonial-2.jpg',
+  testimonial3: '/assets/home/testimonial-3.jpg',
+  testimonial4: '/assets/home/testimonial-4.jpg',
+  pillarIcon1: '/assets/home/pillar-icon-1.png',
+  pillarIcon2: '/assets/home/pillar-icon-2.png',
+  pillarIcon3: '/assets/home/pillar-icon-3.png',
+  pillarIcon4: '/assets/home/pillar-icon-4.png',
+  arrowUpRight: '/assets/home/arrow-up-right.png',
+  playGlyph: '/assets/home/play-glyph.png',
+} as const

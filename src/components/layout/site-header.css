@@ -1,0 +1,236 @@
+.spg-hero-page .spg-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.spg-header {
+  --spg-header-blur: 18px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(var(--spg-header-blur)) saturate(1.35);
+  -webkit-backdrop-filter: blur(var(--spg-header-blur)) saturate(1.35);
+  padding-block: 18px 22px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .spg-header {
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
+.spg-header__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.spg-header__logo {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.spg-nav--desktop {
+  justify-self: center;
+}
+
+.spg-header__cta {
+  justify-self: end;
+}
+
+.spg-header__logo-mark {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+.spg-header__logo--mark .spg-header__logo-sub {
+  display: none;
+}
+
+.spg-header__logo img {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.spg-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.spg-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 46px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  color: #606060;
+  text-decoration: none;
+  border: 0.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.spg-nav__link:hover {
+  background: rgba(0, 34, 255, 0.06);
+}
+
+.spg-nav__link--active {
+  background: #f0f0f0;
+  border-color: #e6e6e6;
+  color: #000;
+}
+
+.spg-header__cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  color: #fff;
+  background: var(--spg-blue, #0022ff);
+  text-decoration: none;
+}
+
+.spg-header__cta:hover {
+  filter: brightness(1.08);
+}
+
+.spg-header__menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  cursor: pointer;
+  padding: 0;
+}
+
+.spg-header__menu-btn-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: #000;
+  position: relative;
+}
+
+.spg-header__menu-btn-bar::before,
+.spg-header__menu-btn-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: #000;
+}
+
+.spg-header__menu-btn-bar::before {
+  top: -6px;
+}
+
+.spg-header__menu-btn-bar::after {
+  top: 6px;
+}
+
+/* Hidden until opened on mobile (see media query below). */
+.spg-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .spg-header__layout {
+    flex-wrap: nowrap;
+  }
+
+  .spg-nav--desktop {
+    display: none;
+  }
+
+  .spg-header__menu-btn {
+    display: inline-flex;
+  }
+
+  .spg-header__cta {
+    display: none;
+  }
+
+  .spg-mobile-nav[data-open='true'] {
+    display: block;
+    position: fixed;
+    inset: 0;
+    top: 73px;
+    background: rgba(255, 255, 255, 0.98);
+    z-index: 99;
+    padding: 24px var(--spg-margin);
+    overflow-y: auto;
+    border-top: 1px solid #e6e6e6;
+  }
+
+  .spg-mobile-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .spg-mobile-nav__link {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: #000;
+    text-decoration: none;
+    border: 1px solid #eee;
+    background: #fafafa;
+  }
+
+  .spg-mobile-nav__cta {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    border-radius: 4px;
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: #fff;
+    background: var(--spg-blue);
+    text-decoration: none;
+  }
+
+}
